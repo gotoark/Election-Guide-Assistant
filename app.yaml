@@ -1,0 +1,22 @@
+runtime: nodejs22
+
+handlers:
+  # Serve static assets with caching
+  - url: /assets
+    static_dir: dist/assets
+    expiration: "365d"
+
+  # Serve favicon
+  - url: /favicon.svg
+    static_files: dist/favicon.svg
+    upload: dist/favicon.svg
+
+  # Serve firebase messaging service worker
+  - url: /firebase-messaging-sw.js
+    static_files: dist/firebase-messaging-sw.js
+    upload: dist/firebase-messaging-sw.js
+
+  # All other routes serve index.html (SPA routing)
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
